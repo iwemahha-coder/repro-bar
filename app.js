@@ -20,7 +20,7 @@ document.addEventListener('click', event => {
   event.preventDefault();
   opener = link;
   resetZoom();
-  lightboxImage.alt = link.querySelector('img')?.alt || '拡大画像';
+  lightboxImage.alt = link.querySelector('img')?.alt || link.getAttribute('aria-label') || '拡大画像';
   lightboxImage.src = link.href;
   document.getElementById('lightbox-original').href = link.href;
   document.body.classList.add('lightbox-open');
