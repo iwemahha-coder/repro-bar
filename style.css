@@ -7,41 +7,15 @@
 @media(max-width:380px){.hero{padding:16px}.hero .ctaRow{grid-template-columns:1fr}.scheduleList li{grid-template-columns:1fr}.priceList dd,.charge strong{font-size:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* 飲み利用とSFL広告からの来訪を両立する上部案内 */
-.nav .navSfl{border:1px solid #796030;color:#f4cf8b}
-
-.sflQuick{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;margin-top:20px;padding:20px 24px;background:#231c12;border:1px solid #796030;border-radius:12px}
-.sflQuick h2{font-size:16px;line-height:1.6;margin:0 0 8px;color:#f4cf8b}
-.sflNext{font-size:20px;font-weight:700;line-height:1.6;margin:0 0 8px}
-.sflQuickConditions{font-size:15px;margin:0 0 8px}.sflQuickConditions>span{display:block;color:var(--muted)}
-.sflQuickLinks{display:grid;gap:8px;min-width:210px}.sflQuickLinks .btn{font-size:14px;background:#ffffff05}
-.sflReturn{font-size:14px;color:var(--muted);margin:0 0 24px}.sflPosterHeading{margin:28px 0 0}
-@media(max-width:768px){.sflQuick{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px}.sflQuick h2{font-size:15px}.sflNext{font-size:18px}.sflQuickLinks{min-width:0;grid-template-columns:1fr 1fr;gap:8px}.sflQuickLinks .btn:last-child{grid-column:1/-1}.sflQuick .small{font-size:13px}}
-
-/* SFL日程は画像とあわせて文字でも案内 */
-
-.sflMonth{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#ffffff03}
-.sflMonth h4{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 6px;font-size:18px;color:#f4cf8b;line-height:1.6}
-.sflMonth h4>span{font-size:13px;font-weight:400;color:var(--muted)}
-.sflMonth .scheduleList li{grid-template-columns:1fr}.sflMonth .scheduleList .eventState{margin-left:0;grid-column:1}
-
-.sflGuideOnly{grid-template-columns:minmax(0,360px)}
-@media(max-width:768px){.sflMonth{padding:12px 14px}.sflMonth h4{font-size:17px}}
-
 /* 席予約の案内 */
 .btnBooking,.bottomBar .bottomBooking{border-color:#b58d53;background:#382816;color:#ffdf9c;font-weight:700}
 .btnBooking:hover,.bottomBar .bottomBooking:hover{background:#49331b}
 .bookingCard{margin:0 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .bookingCard h3{margin-bottom:8px}
 
-/* 来店前の情報とSFL日程 */
+/* 来店前の情報 */
 [hidden]{display:none!important}
 .heroBookingNote{margin:-7px 0 12px}
-.sflQuickConditions>span{display:inline}
-.sflQuickConditions{margin-bottom:0}
-.sflMonth .scheduleList .eventMatch{font-size:13px}
-#sfl-schedule-update,#sfl-schedule-status{margin-top:14px}
-.sflPosters{grid-template-columns:repeat(var(--poster-columns,3),minmax(0,300px));gap:18px}
 @media(min-width:769px){.accessSteps img{object-fit:contain;background:#0b0907}}
 @media(max-width:768px){
   .nav{display:grid;grid-template-columns:1.05fr .72fr 1fr 1.25fr;gap:5px;overflow:visible}
@@ -50,10 +24,27 @@
   .heroPhoto img{aspect-ratio:16/10}
   .heroInfo .ctaRow{display:flex;gap:8px}
   .heroInfo .ctaRow .btn{flex:1 1 auto;min-height:44px;padding:8px 10px;font-size:13px}
-  .sflQuickLinks .btn[hidden]{display:none}
-  .sflPosters{grid-template-columns:minmax(0,320px)}
 }
 @media(max-width:380px){
   .heroInfo .ctaRow .btn{flex:1 1 40%}
   .heroInfo .ctaRow .btnBooking{flex-basis:100%}
+}
+
+/* SFL 2026 開催記録 */
+.sflSummary{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:20px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.sflSummary h2{margin:0 0 4px;font-size:1rem;color:var(--text)}
+.sflSummary p{margin:0;color:var(--muted);font-size:.9375rem}
+.sflSummary .btn{flex-shrink:0}
+.sflLegacyAnchors{position:relative}
+.sflLegacyAnchors span{position:absolute;inset:0 auto auto 0}
+.sflArchive{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:26px}
+.sflArchiveCopy>p{max-width:42em}
+.sflArchiveStatus{margin:16px 0;padding:12px 14px;border-left:2px solid var(--accent);background:#ffffff06}
+.sflArchiveStatus h3{margin:0 0 4px;font-size:1rem}
+.sflArchivePhoto a{display:block;border-radius:10px}
+.sflArchivePhoto img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border-radius:10px}
+.sflArchivePhoto figcaption{padding-top:6px;color:var(--muted);font-size:.875rem}
+@media(max-width:768px){
+  .sflSummary{align-items:flex-start;flex-direction:column;padding:16px}
+  .sflArchive{grid-template-columns:1fr;gap:18px}
 }
