@@ -1,5 +1,31 @@
 'use strict';
 
+// 営業案内は日本時間で切り替える。1/3の案内は翌日の閉店時刻まで残す。
+function setupOpeningNotice() {
+  const ranges = Array.from(document.querySelectorAll('[data-from], [data-until]'), node => ({
+    node,
+    from: node.dataset.from ? Date.parse(node.dataset.from) : -Infinity,
+    until: node.dataset.until ? Date.parse(node.dataset.until) : Infinity
+  }));
+  if (!ranges.length) return;
+  let timer;
+  function update() {
+    clearTimeout(timer);
+    const now = Date.now();
+    let next = Infinity;
+    for (const {node, from, until} of ranges) {
+      node.hidden = !(from <= now && now < until);
+      if (from > now) next = Math.min(next, from);
+      if (until > now) next = Math.min(next, until);
+    }
+    if (Number.isFinite(next)) timer = setTimeout(update, Math.min(next - now, 86400000));
+  }
+  update();
+  window.addEventListener('pageshow', update);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+}
+setupOpeningNotice();
+
 // native dialog でフォーカスを保持。画像は拡大ボタンと別画面表示にも対応。
 const lightbox = document.getElementById('lightbox');
 const lightboxImage = document.getElementById('lightbox-image');

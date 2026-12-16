@@ -18,7 +18,7 @@
 .heroBookingNote{margin:-7px 0 12px}
 @media(min-width:769px){.accessSteps img{object-fit:contain;background:#0b0907}}
 @media(max-width:768px){
-  .nav{display:grid;grid-template-columns:1.05fr .72fr 1fr 1.25fr;gap:5px;overflow:visible}
+  .nav{display:grid;grid-template-columns:.72fr 1fr 1.48fr 1fr;gap:5px;overflow:visible}
   .nav .navDesk{display:none}
   .nav a{justify-content:center;padding:5px 2px;font-size:12px;min-width:0}
   .heroPhoto img{aspect-ratio:16/10}
@@ -31,10 +31,6 @@
 }
 
 /* SFL 2026 開催記録 */
-.sflSummary{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:20px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.sflSummary h2{margin:0 0 4px;font-size:1rem;color:var(--text)}
-.sflSummary p{margin:0;color:var(--muted);font-size:.9375rem}
-.sflSummary .btn{flex-shrink:0}
 .sflLegacyAnchors{position:relative}
 .sflLegacyAnchors span{position:absolute;inset:0 auto auto 0}
 .sflArchive{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:26px}
@@ -45,7 +41,6 @@
 .sflArchivePhoto img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border-radius:10px}
 .sflArchivePhoto figcaption{padding-top:6px;color:var(--muted);font-size:.875rem}
 @media(max-width:768px){
-  .sflSummary{align-items:flex-start;flex-direction:column;padding:16px}
   .sflArchive{grid-template-columns:1fr;gap:18px}
 }
 
@@ -59,3 +54,33 @@
 .sflArchiveGuideImage{width:min(100%,360px);margin:0 0 12px}
 .sflArchiveGuideImage a,.sflArchiveGuideImage img{display:block;width:100%;border-radius:10px}
 .sflArchiveGuideImage figcaption{padding-top:6px}
+
+/* 年末年始・1月の営業案内 */
+.seasonLink{display:block;width:fit-content;padding:4px 0;color:var(--accent);font-size:14px}
+.seasonNotice{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:18px 28px;margin-top:20px;padding:22px 26px;border-radius:var(--radius);
+  border:1px solid #765b37;background:linear-gradient(115deg,#281e14,var(--panel));
+}
+.seasonCopy h2{font-size:clamp(18px,2vw,22px);margin-bottom:12px}
+.seasonCopy p{font-size:15px;line-height:1.75;margin:4px 0;color:var(--muted);text-wrap:pretty}
+.seasonCopy strong{color:#ffda94;white-space:nowrap}
+.seasonCalendars{display:flex;justify-content:center;gap:16px}
+.seasonCalendars a{width:clamp(96px,11vw,120px);display:grid;gap:6px;text-align:center;font-size:14px;color:var(--muted);cursor:zoom-in}
+.seasonCalendars img{width:100%;border-radius:7px}
+.seasonCalendars a:hover span,.seasonCalendars a:focus-visible span{color:var(--accent);text-decoration:underline}
+@media(max-width:720px){
+  .seasonNotice{grid-template-columns:1fr;padding:18px 16px;gap:12px}
+  .seasonCopy p{margin-top:7px}
+  .seasonCalendars a{width:min(36vw,126px)}
+}
+@media(min-width:769px) and (max-width:1000px){html{scroll-padding-top:145px}}
+/* Instagramの見出しは埋め込みが読み込めないときも残す */
+.instagramDetails summary{font-weight:600}
+.instagramDetails .small{margin:8px 0}
+.igCard h3{font-size:15px;margin:0 0 8px;text-align:center}
+.igCard h3 a{display:inline-flex;min-height:44px;align-items:center;color:#ffda94}
+.igCard blockquote:empty{border:0;padding:0}
+@media(min-width:769px) and (max-width:1030px){.igGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){.igCard{width:min(100%,520px);margin:auto}.igGrid{gap:24px}}
+@media(max-width:400px){.instagramDetails{padding:10px 8px}.instagramDetails summary{font-size:14px}}
